@@ -11,3 +11,6 @@ The instructions for getting everything setup can be found on the [Setup](https:
 
 ## General Use
 Instructions for how to use the system can be found on the [Using Auto-Docker](https://github.com/utsw-bicf/auto-docker/wiki/Using-Auto-Docker) page.
+
+## Updating your reposiotry
+Instructions for how to upate your instance [Updating your Auto-Docker Instance](https://github.com/utsw-bicf/auto-docker/wiki/Updating-your-auto-docker-instance) page.
