@@ -82,8 +82,10 @@ The images and Dockerfiles are not deleted, they will remain in the repositories
 The way the system is currently setup, you cannot tag an image as "latest" and push it to Dockerhub automatically, however, you might notice that the most recent version pushed of any given image is shown under the "latest" heading in _relations.yaml_.  This is internal and will be discussed in the section talking about pushing without Dockerfile updates.
 
 # Creating a New Image
+The system will not stop you from creating images on either the **main** or **DEPLOY_BRANCH**, however, you should create a new image with a new branch to avoid collisions, and ideally with a new issue, though that is less necessary.
+
 ## 1. Create the Directory Structure
-From the repository's root directory, create a file system like what was seen in the original _base_ image, with the tool name as the first directory, and the versioned sub-directory.
+From the branch's root directory, create a file system like what was seen in the original _base_ image, with the tool name as the first directory, and the versioned sub-directory.
 
 ## 2. Create or Copy Your Files
 Within the versioned sub-directory, there must be at least the two following files:
