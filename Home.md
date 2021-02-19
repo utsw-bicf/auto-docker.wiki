@@ -8,3 +8,6 @@ Additionally, it is a storage repository, and can act as a functional archive an
 # Pages
 ## Setup
 The instructions for getting everything setup can be found on the [Setup](https://github.com/utsw-bicf/auto-docker/wiki/Setup) page.
+
+## General Use
+Instructions for how to use the system can be found on the [Using Auto-Docker](https://github.com/utsw-bicf/auto-docker/wiki/Using-Auto-Docker) page.
