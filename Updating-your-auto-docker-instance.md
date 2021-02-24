@@ -14,6 +14,9 @@ git checkout -b auto-docker-$(date '+%Y-%m-%d')
 2. Pull the new commits from auto-docker, but do not automerge:
 
 ``` sh
+# if rootstock remote is not set, add it
+git config remote.auto-docker.url || git remote add auto-docker https://github.com/utsw-bicf/auto-docker.git
+
 git pull --no-ff --no-commit auto-docker main
 ```
 
