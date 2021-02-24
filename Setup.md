@@ -1,4 +1,4 @@
-# Introcduction
+# Introduction
 
 Basic instructions for how to get yourself setup and using the auto-docker in your own environment.  Should be doable in under an hour.
 
@@ -52,6 +52,21 @@ Commit and push.  This time, the CI will fail, but don't worry, it is supposed t
 
 ## 5. Setup **DEPLOY_BRANCH**
 Pull **main** one more time, then merge **main** into **DEPLOY_BRANCH**.  These two branches should now be in sync.
+
+## 6.README Updates
+The continuous integration configuration should now be complete. Now update README.md files to reference your new repository:
+
+```sh
+# GitHub username or organization name (change from utsw-bicf)
+OWNER=utsw-bicf
+# Repository name (change from auto-docker)
+REPO=auto-docker
+
+# Perform substitutions
+sed "s/utsw-bicf\/auto-docker/$OWNER\/$REPO/g" README.md > tmp && mv -f tmp README.md
+
+```
+
 
 # That's All
 Assuming everything went well, you should be all setup.  Please see the Using Auto-Docker article for what to do next.
