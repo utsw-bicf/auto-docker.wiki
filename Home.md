@@ -15,4 +15,4 @@ Instructions for how to use the system can be found on the [Using Auto-Docker](h
 ## Updating your repository
 Instructions for how to update your instance [Updating your Auto-Docker Instance](https://github.com/utsw-bicf/auto-docker/wiki/Updating-your-auto-docker-instance) page.
 
-There might be some manual updates needed to please visit  [Changes and user specific changes](https://github.com/utsw-bicf/auto-docker/wiki/Changes-and-user-specific-changes) page.
+There might be some manual updates needed to please visit  [Changes and user-specific changes](https://github.com/utsw-bicf/auto-docker/wiki/Changes-and-user-specific-changes) page.
