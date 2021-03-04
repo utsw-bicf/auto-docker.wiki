@@ -30,7 +30,7 @@ The user-name to log in to your Docker Hub account for pushing images.
 The password associated with the above user name.
 
 ## 3. Setup _base_
-While in the **main** branch, copy the _base_ image directory (do not delete for now), or create your own, using the existing _base_ as a template.  This new directory will be the base image for your organization.  Example, we are BICF, so we chose to name ours _bicfbase_
+While in the **DEPLOY_BRANCH** branch, copy the _base_ image directory (do not delete for now), or create your own, using the existing _base_ as a template.  This new directory will be the base image for your organization.  Example, we are BICF, so we chose to name ours _bicfbase_
 ```sh
 rsync -a base bicfbase
 ``` 
@@ -43,10 +43,10 @@ bicfbase/1.0.0/unittest.yml
 
 The *unittest.yml* must also have at least one valid test.
 
-Once all this is done, commit, push and re-pull your **main** branch.
+Once all this is done, commit, push and re-pull your **DEPLOY_BRANCH** branch.  You should then merge or pull your **DEPLOY_BRANCH** into the **main** branch.  At this point, all CI should pass.
 
 ## 4. Cleaning Up
-Once you have successfully re-pulled your **main** branch, you can now remove the pre-existing _base_ directory.
+Once you have successfully pulled your **main** branch again, and verified that the _relations.yaml_ file now contains your base image, you can now remove the pre-existing _base_ directory.
 After removing the directory, remove the references to the original _base_ from _relations.yaml_
 Commit and push.  This time, the CI will fail, but don't worry, it is supposed to, and this failure can be ignored at this time.
 
