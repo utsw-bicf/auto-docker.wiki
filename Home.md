@@ -23,8 +23,10 @@ sed "s/utsw-bicf\/auto-docker/$OWNER\/$REPO/g" README.md > tmp && mv -f tmp READ
 ### C. Setup relations.yaml
 Rename _template_relations.yaml_ to overwrite _relations.yaml_.
 
-### D. Create new branches
-Fork this branch into a new branch called **main**.  This branch will be where images should be merged in from **DEPLOY_BRANCH** once they have been determined to be ready for release and lock down.  Any image that you are not 100% done with building should live in either its own branch, or in **DEPLOY_BRANCH**.  If you want your **DEPLOY_BRANCH** to be anything other than **develop**, this is where you should create that branch as well.
+### D. Create A New Branches
+Commit and push your changes, then fork this updated branch into a new branch called **main**.  This branch will be where images should be merged in from **DEPLOY_BRANCH** once they have been determined to be ready for release and lock down.  Any image that you are not 100% done with building should live in either its own branch, or in **DEPLOY_BRANCH**.  Note that if you want this branch to be called anything other than **main**, you will have to go thru the code to change all references to the main branch.
+
+If you want your **DEPLOY_BRANCH** to be anything other than **develop**, this is where you should create that branch as well.
 
 ## 2. Repository Secrets
 You will need to setup the following repository secrets.  While Git does a decent job of hiding these in the logs, we recommend using common sense and not calling any of these directly in your code if you can avoid it.  We also setup a user account for our Docker Hub that is not tied to any single user, to avoid potential compromising personal credentials, as well as ease of use.
@@ -46,22 +48,27 @@ The user-name to log in to your Docker Hub account for pushing images.
 The password associated with the above user name.
 
 ## 3. Setup _base_
-If you have not created and pushed your own base image, then still in the **DEPLOY_BRANCH**, copy the existing _base_ directory, renaming it to whatever would make sense for your organization (ie we are the BICF, so we use _bicfbase_).  Once this is done, remove the _base_ directory entirely.  If you have created your own base image already, then create the directory structure as seen in _base_, with the name and version sub-directory, and copy your existing Dockerfile there, then remove _base_.  You will need to have a _unittest.yaml_ as well, so the end file structure should be this:
+If you have not created and pushed your own base image, then create a new branch from the **DEPLOY_BRANCH**, and in this new branch, rename the existing _base_ directory to whatever would make sense for your organization (ie we are the BICF, so we use _bicfbase_).  Once the CI passes, merge into **DEPLOY_BRANCH**.
+
+If you have created your own base image already, then do not create a new branch, simply create the directory structure as seen in _base_, with the name and version sub-directory, and copy your existing Dockerfile there, then remove _base_.  You will need to have a _unittest.yaml_ as well, so the end file structure should be this:
 ```sh
 bicfbase/1.0.0/Dockerfile
 bicfbase/1.0.0/unittest.yml
 ```
+Repeat this process for any other existing images you have which you want to be pulled in.  At this step, so long as you remain in the **DEPLOY_BRANCH**, it should not attempt to rebuild the images.
 
-Make any changes to the Dockerfile that you wish (such as adding, or removing programs, changing OS, etc).  Push to Git, and all tests should pass.  You should re-pull your branch back down, as it will have modified _relations.yaml_ to include your new base image.  At this point, it should have also built and pushed your base image to DockerHub.  If you do not want it to be public, you should verify on DockerHub that it is set to private, as this system will follow whatever your default settings are.  There is currently no way to flag an image as public or private from within our system.
+Make any changes to the Dockerfile or Dockerfiles that you wish (such as adding, or removing programs, changing OS, etc).  Push to Git, and all tests should pass.  You should re-pull your branch back down, as it will have modified _relations.yaml_ to include your new base image.  At this point, it should have also built and pushed your base image to DockerHub.  If you do not want it to be public, you should verify on DockerHub that it is set to private, as this system will follow whatever your default settings are.  There is currently no way to flag an image as public or private from within our system.
 
-Once this is done, you can then merge or pull this new branch into your **main**.
+Once this is done, you can then merge or pull this new branch into your **DEPLOY_BRANCH**.
 
 ## 4. Cleaning Up
-Once you have completed it, you should now merge your **DEPLOY_BRANCH** into the **main** branch, and verify that the _relations.yaml_ file now contains your base image.  You can now remove the pre-existing _base_ directory from the **main** branch.
-After removing the directory, commit and push.  This time, the CI will fail, but don't worry, it is supposed to, and this failure can be ignored at this time.
+Once you have completed it and the CI is passing, you should now merge your **DEPLOY_BRANCH** into the **main** branch, and verify that the _relations.yaml_ file now contains your base image.
 
 ## 5. Setup **DEPLOY_BRANCH**
 Pull **main** one more time, then merge **main** into **DEPLOY_BRANCH**.  These two branches should now be in sync.
 
 # That's All
 Assuming everything went well, you should be all setup.  Please see the Using Auto-Docker article for what to do next.
+
+#NOTE
+For now, the system only supports images assuming they will be public.  We are working on a fix to allow for DockerHub repositories to be private.
