@@ -4,7 +4,7 @@ Basic instructions for how to get yourself setup and using the auto-docker in yo
 
 # Steps
 ## 1. Forking
-You should start by forking this repository with the "Use this Template" button, making sure to select the option for _Include all Branches_ if you want to have it pre-set like we have it.  Even if you select this, you will still have to setup the secrets in the next section
+You should start by forking this repository with the "Use this Template" button, making sure to select the option for _Include all Branches_ if you want to have it pre-set like we have it.  Even if you select this, you will still have to setup the secrets in the next section.
 
 You can create the branches yourself, if that is necessary.
 
