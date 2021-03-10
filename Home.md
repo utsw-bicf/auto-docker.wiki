@@ -48,7 +48,7 @@ The user-name to log in to your Docker Hub account for pushing images.
 The password associated with the above user name.
 
 ## 3. Setup _base_
-If you have not created and pushed your own base image, then create a new branch from the **DEPLOY_BRANCH**, and in this new branch, rename the existing _base_ directory to whatever would make sense for your organization (ie we are the BICF, so we use _bicfbase_).  Once the CI passes, merge into **DEPLOY_BRANCH**.
+If you have not created and pushed your own base image, then create a new branch from the **DEPLOY_BRANCH**, and in this new branch, rename the existing _base_ directory to whatever would make sense for your organization (ie we are the BICF, so we use _bicfbase_), use `git mv`.  Once the CI passes, merge into **DEPLOY_BRANCH**.
 
 If you have created your own base image already, then do not create a new branch, simply create the directory structure as seen in _base_, with the name and version sub-directory, and copy your existing Dockerfile there, then remove _base_.  You will need to have a _unittest.yaml_ as well, so the end file structure should be this:
 ```sh
