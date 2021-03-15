@@ -17,7 +17,7 @@ git checkout -b auto-docker-$(date '+%Y-%m-%d')
 # if rootstock remote is not set, add it
 git config remote.auto-docker.url || git remote add auto-docker https://github.com/utsw-bicf/auto-docker.git
 
-git pull --no-ff --no-commit --allow-unrelated-histories auto-docker main 
+git pull --no-ff --no-commit --allow-unrelated-histories auto-docker <latest_tag> 
 ```
 
 If all goes well, there won't be any conflicts.
