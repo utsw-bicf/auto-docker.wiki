@@ -39,13 +39,23 @@ This is the default Docker Hub organization name, or more correctly, the first p
 ```sh
 docker push ${DOCKERHUB_ORG}/${image_name}:${image_version}
 ```
-If you are using a customized repository, and not Docker Hub, this is where you would put the information to point to that instead.
+If you are using a customized repository such as Azure's ACR, which allows you to have the repository name to the image, this is where you would put the information to point to that instead
+```sh
+${image_name}.azurecr.io
+```
 
 ### DOCKERHUB_UN
 The user-name to log in to your Docker Hub account for pushing images.
 
 ### DOCKERHUB_PW
 The password associated with the above user name.
+
+### DOCKERHUB_URL [Optional]
+This secret is only used if you are using either a custom container repository, or one which requires you to log in with `docker login url`, such as Quay.io or AWS.  For example:
+
+```sh
+docker login quay.io -u ${DOCKERHUB_UN}
+```
 
 ## 3. Setup _base_
 If you have not created and pushed your own base image, then create a new branch from the **DEPLOY_BRANCH**, and in this new branch, rename the existing _base_ directory to whatever would make sense for your organization (ie we are the BICF, so we use _bicfbase_), use `git mv`.  Once the CI passes, merge into **DEPLOY_BRANCH**.
@@ -71,4 +81,4 @@ Pull **main** one more time, then merge **main** into **DEPLOY_BRANCH**.  These 
 Assuming everything went well, you should be all setup.  Please see the Using Auto-Docker article for what to do next.
 
 #NOTE
-For now, the system only supports images assuming they will be public.  We are working on a fix to allow for DockerHub repositories to be private.
+For now, the system only supports pushing images assuming they will be public.  To make an image private, you will have to manually set this in your repository settings.
