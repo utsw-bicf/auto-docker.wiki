@@ -6,7 +6,7 @@
 * Improved functionality when interacting with non-DockerHub-based repositories.
 
 **Notes**
-While this should be completely backwards compatible with v1.1.0, it is still recommended that users go back and add the secret DOCKERHUB_URL.  While this is not strictly necessary if using DockerHub, it is still recommended that it be set to "None" in that case, as it is now used as part of the push/pull routine.
+While this should be completely backwards compatible with v1.1.0, it is still recommended that users go back and add the secret `DOCKERHUB_URL`.  While this is not strictly necessary if using DockerHub, it is still recommended that it be set to "None" in that case, as it is now used as part of the push/pull routine.
 All DockerHub interactions have been changed from using GitHub Actions to using Python, as it allowed us to more easily and fluidly connect to non-DockerHub repositories.
 
 <hr>
