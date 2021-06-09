@@ -47,6 +47,9 @@ The user-name to log in to your Docker Hub account for pushing images.
 ### DOCKERHUB_PW
 The password associated with the above user name.
 
+### DOCKERHUB_URL
+The URL for the image repository.  While technically optional if you are using the default DockerHub, it is still recommended to set to "None" in that instance.  Otherwise, should be set to the URL specified.  For example, if you are hosted on [quay.io](https://quay.io/), this should be set to "quay.io".
+
 ## 3. Setup _base_
 If you have not created and pushed your own base image, then create a new branch from the **DEPLOY_BRANCH**, and in this new branch, rename the existing _base_ directory to whatever would make sense for your organization (ie we are the BICF, so we use _bicfbase_), use `git mv`.  Once the CI passes, merge into **DEPLOY_BRANCH**.
 
