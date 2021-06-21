@@ -3,8 +3,8 @@
 Basic instructions for how to get yourself setup and using the auto-docker in your own environment.  Should be doable in under an hour.
 
 # Steps
-## 1. Forking
-### A. Initial fork
+## 1. New Repository
+### A. Generate new Repo
 You should start by forking this repository with the "Use this Template" button, making sure to **NOT** select the option for _Include all Branches_, which should create a new repository with just the develop branch.  You should rename this fork to something better matching your own needs.  The CI should fail at this point, so it can be ignored.
 
 ### B. Setup badges
@@ -29,7 +29,7 @@ Commit and push your changes, then fork this updated branch into a new branch ca
 If you want your **DEPLOY_BRANCH** to be anything other than **develop**, this is where you should create that branch as well.
 
 ## 2. Repository Secrets
-You will need to setup the following repository secrets.  While Git does a decent job of hiding these in the logs, we recommend using common sense and not calling any of these directly in your code if you can avoid it.  We also setup a user account for our Docker Hub that is not tied to any single user, to avoid potential compromising personal credentials, as well as ease of use.
+You will need to setup the following repository secrets.  While Git does a decent job of hiding these in the logs, we recommend using common sense and not calling any of these directly in your code if you can avoid it.  We also setup a user account for our Docker Hub that is not tied to any single user, to avoid potential compromising personal credentials, as well as ease of use. **Note: Account will need full ownwer privilages to push and make changes to docker repository. For DockerHub they need to be owner.**
 
 ###  DEPLOY_BRANCH
 This should be set to something other than **master** or **main**.  The default, if you chose _Include all Branches_ is **develop**.
